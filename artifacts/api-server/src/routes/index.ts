@@ -11,6 +11,7 @@ import risksRouter from "./risks";
 import notificationsRouter from "./notifications";
 import usersRouter from "./users";
 import auditRouter from "./audit";
+import emailSettingsRouter from "./email-settings";
 
 const router: IRouter = Router();
 
@@ -26,5 +27,6 @@ router.use(risksRouter);
 router.use(notificationsRouter);
 router.use(usersRouter);
 router.use(auditRouter);
+router.use('/email-settings', emailSettingsRouter);
 
 export default router;

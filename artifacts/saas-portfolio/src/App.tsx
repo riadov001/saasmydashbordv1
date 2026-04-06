@@ -18,6 +18,7 @@ import Risks from "@/pages/Risks";
 import Notifications from "@/pages/Notifications";
 import Users from "@/pages/Users";
 import Audit from "@/pages/Audit";
+import EmailSettings from "@/pages/EmailSettings";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient({
@@ -32,10 +33,10 @@ function AppLayout() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-950 flex items-center justify-center">
+      <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-10 h-10 border-4 border-blue-600/30 border-t-blue-600 rounded-full animate-spin" />
-          <p className="text-slate-400 text-sm">Chargement...</p>
+          <div className="w-10 h-10 border-4 border-red-600/30 border-t-red-600 rounded-full animate-spin" />
+          <p className="text-neutral-500 text-sm">Chargement...</p>
         </div>
       </div>
     );
@@ -89,6 +90,9 @@ function AppLayout() {
             </Route>
             <Route path="/audit">
               <ProtectedRoute minRole="root_admin"><Audit /></ProtectedRoute>
+            </Route>
+            <Route path="/email-settings">
+              <ProtectedRoute minRole="super_admin"><EmailSettings /></ProtectedRoute>
             </Route>
             <Route component={NotFound} />
           </Switch>

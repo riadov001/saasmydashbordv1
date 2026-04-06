@@ -3,7 +3,7 @@ import { Link, useLocation } from "wouter";
 import {
   LayoutDashboard, AppWindow, ListTodo, DollarSign, Users, Activity,
   AlertTriangle, Bell, UserCog, ClipboardList, Menu, X, LogOut,
-  ChevronRight, Shield, Crown,
+  ChevronRight, Shield, Crown, Settings2,
 } from "lucide-react";
 import { useAuth, getRoleLabel, type UserRole } from "../../contexts/AuthContext";
 
@@ -29,15 +29,16 @@ const NAV_ITEMS: NavItem[] = [
   { href: "/notifications", label: "Notifications", icon: Bell },
   { href: "/users", label: "Utilisateurs", icon: UserCog, minRole: "super_admin" },
   { href: "/audit", label: "Audit Log", icon: ClipboardList, minRole: "root_admin" },
+  { href: "/email-settings", label: "Email & Notifications", icon: Settings2, minRole: "super_admin" },
 ];
 
 function RolePill({ role }: { role: UserRole }) {
   const colors: Record<UserRole, string> = {
-    root_admin: "bg-red-500/20 text-red-300",
-    super_admin: "bg-purple-500/20 text-purple-300",
-    admin: "bg-blue-500/20 text-blue-300",
-    developer: "bg-green-500/20 text-green-300",
-    viewer: "bg-slate-600 text-slate-300",
+    root_admin: "bg-red-600/30 text-red-300",
+    super_admin: "bg-red-900/40 text-red-400",
+    admin: "bg-neutral-700 text-neutral-300",
+    developer: "bg-neutral-800 text-neutral-400",
+    viewer: "bg-neutral-800 text-neutral-500",
   };
   return (
     <span className={`inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full ${colors[role]}`}>
@@ -57,20 +58,20 @@ function SidebarContent({ onClose }: { onClose?: () => void }) {
   );
 
   return (
-    <div className="flex flex-col h-full bg-slate-900 text-white">
+    <div className="flex flex-col h-full bg-[#0a0a0a] text-white border-r border-[#1a1a1a]">
       {/* Header */}
-      <div className="flex items-center justify-between px-4 py-4 border-b border-slate-700/50">
+      <div className="flex items-center justify-between px-4 py-4 border-b border-[#1a1a1a]">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+          <div className="w-8 h-8 bg-red-600 rounded-lg flex items-center justify-center shadow-lg shadow-red-900/40">
             <LayoutDashboard className="w-4 h-4 text-white" />
           </div>
           <div>
-            <span className="font-bold text-white text-sm block">SaaS Portfolio</span>
-            <span className="text-[10px] text-slate-500">Management Platform</span>
+            <span className="font-bold text-white text-sm block tracking-wide">MyDashboard</span>
+            <span className="text-[10px] text-neutral-500">MyToolsGroup Platform</span>
           </div>
         </div>
         {onClose && (
-          <button onClick={onClose} className="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-700 lg:hidden">
+          <button onClick={onClose} className="text-neutral-500 hover:text-white p-1 rounded-lg hover:bg-neutral-800 lg:hidden">
             <X className="w-5 h-5" />
           </button>
         )}
@@ -79,8 +80,8 @@ function SidebarContent({ onClose }: { onClose?: () => void }) {
       {/* User info */}
       {user && (
         <div className="px-3 py-3">
-          <div className="px-3 py-2.5 bg-slate-800/60 rounded-xl border border-slate-700/30 flex items-center gap-3">
-            <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0">
+          <div className="px-3 py-2.5 bg-neutral-900 rounded-xl border border-[#1a1a1a] flex items-center gap-3">
+            <div className="w-8 h-8 bg-gradient-to-br from-red-600 to-red-900 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0 shadow shadow-red-900/40">
               {user.name.charAt(0).toUpperCase()}
             </div>
             <div className="min-w-0 flex-1">
@@ -92,7 +93,7 @@ function SidebarContent({ onClose }: { onClose?: () => void }) {
       )}
 
       {/* Nav */}
-      <nav className="flex-1 px-3 space-y-0.5 overflow-y-auto">
+      <nav className="flex-1 px-3 space-y-0.5 overflow-y-auto py-1">
         {visibleItems.map(item => {
           const isActive = location === item.href || (item.href !== "/" && location.startsWith(item.href));
           const Icon = item.icon;
@@ -103,11 +104,11 @@ function SidebarContent({ onClose }: { onClose?: () => void }) {
               onClick={onClose}
               className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all group ${
                 isActive
-                  ? "bg-blue-600 text-white shadow-lg shadow-blue-600/20"
-                  : "text-slate-400 hover:text-white hover:bg-slate-800"
+                  ? "bg-red-600 text-white shadow-lg shadow-red-900/30"
+                  : "text-neutral-400 hover:text-white hover:bg-neutral-800/80"
               }`}
             >
-              <Icon className={`w-4 h-4 flex-shrink-0 ${isActive ? "text-white" : "text-slate-500 group-hover:text-white"}`} />
+              <Icon className={`w-4 h-4 flex-shrink-0 ${isActive ? "text-white" : "text-neutral-600 group-hover:text-neutral-300"}`} />
               <span className="flex-1 truncate">{item.label}</span>
               {isActive && <ChevronRight className="w-3 h-3 text-white/50" />}
             </Link>
@@ -116,10 +117,10 @@ function SidebarContent({ onClose }: { onClose?: () => void }) {
       </nav>
 
       {/* Logout */}
-      <div className="px-3 pb-4 pt-2 border-t border-slate-700/50">
+      <div className="px-3 pb-4 pt-2 border-t border-[#1a1a1a]">
         <button
           onClick={() => logout()}
-          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-slate-400 hover:text-red-400 hover:bg-red-500/10 transition-all"
+          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-neutral-500 hover:text-red-400 hover:bg-red-600/10 transition-all"
         >
           <LogOut className="w-4 h-4" />
           Déconnexion
@@ -137,14 +138,14 @@ export function Sidebar() {
       {/* Mobile hamburger */}
       <button
         onClick={() => setMobileOpen(true)}
-        className="fixed top-4 left-4 z-40 lg:hidden w-10 h-10 bg-slate-900 border border-slate-700 rounded-xl flex items-center justify-center text-white shadow-lg"
+        className="fixed top-4 left-4 z-40 lg:hidden w-10 h-10 bg-[#0a0a0a] border border-[#1a1a1a] rounded-xl flex items-center justify-center text-white shadow-lg"
       >
         <Menu className="w-5 h-5" />
       </button>
 
       {/* Mobile overlay */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden" onClick={() => setMobileOpen(false)} />
+        <div className="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm lg:hidden" onClick={() => setMobileOpen(false)} />
       )}
 
       {/* Mobile drawer */}
