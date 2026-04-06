@@ -1,8 +1,28 @@
 import { Router, type IRouter } from "express";
 import healthRouter from "./health";
+import dashboardRouter from "./dashboard";
+import appsRouter from "./apps";
+import tasksRouter from "./tasks";
+import financeRouter from "./finance";
+import resourcesRouter from "./resources";
+import monitoringRouter from "./monitoring";
+import risksRouter from "./risks";
+import notificationsRouter from "./notifications";
+import usersRouter from "./users";
+import auditRouter from "./audit";
 
 const router: IRouter = Router();
 
 router.use(healthRouter);
+router.use(dashboardRouter);
+router.use(appsRouter);
+router.use(tasksRouter);
+router.use(financeRouter);
+router.use(resourcesRouter);
+router.use(monitoringRouter);
+router.use(risksRouter);
+router.use(notificationsRouter);
+router.use(usersRouter);
+router.use(auditRouter);
 
 export default router;
