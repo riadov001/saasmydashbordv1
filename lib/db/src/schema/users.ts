@@ -10,6 +10,8 @@ export const usersTable = pgTable("users", {
   department: text("department"),
   avatar: text("avatar"),
   active: boolean("active").notNull().default(true),
+  passwordHash: text("password_hash"),
+  appIds: text("app_ids").default("[]"),
   lastLogin: timestamp("last_login", { withTimezone: true }),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow().$onUpdate(() => new Date()),
