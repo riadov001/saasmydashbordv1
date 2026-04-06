@@ -1,6 +1,19 @@
 import { useState, useEffect } from "react";
 import { Mail, Save, Send, Settings2, Bell, AlertTriangle, DollarSign, Users, Activity, CheckCircle, XCircle } from "lucide-react";
-import { apiRequest } from "../lib/queryClient";
+
+const API_BASE = import.meta.env.BASE_URL.replace(/\/$/, "").replace("/saas-portfolio", "") || "";
+
+async function apiRequest(method: string, path: string, body?: unknown) {
+  const token = localStorage.getItem("saas_token");
+  const headers: Record<string, string> = { "Content-Type": "application/json" };
+  if (token) headers["Authorization"] = `Bearer ${token}`;
+  return fetch(`${API_BASE}${path}`, {
+    method,
+    credentials: "include",
+    headers,
+    body: body ? JSON.stringify(body) : undefined,
+  });
+}
 
 interface EmailSettingsData {
   enabled: string;
