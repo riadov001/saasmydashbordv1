@@ -5,6 +5,7 @@ import {
   AlertTriangle, Bell, UserCog, ClipboardList, Menu, X, LogOut,
   ChevronRight, Shield, Crown, Settings2,
 } from "lucide-react";
+import logoImg from "/logo.jpg";
 import { useAuth, getRoleLabel, type UserRole } from "../../contexts/AuthContext";
 
 interface NavItem {
@@ -62,9 +63,7 @@ function SidebarContent({ onClose }: { onClose?: () => void }) {
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-4 border-b border-[#1a1a1a]">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 bg-red-600 rounded-lg flex items-center justify-center shadow-lg shadow-red-900/40">
-            <LayoutDashboard className="w-4 h-4 text-white" />
-          </div>
+          <img src={logoImg} alt="MyDashboard" className="w-8 h-8 rounded-lg object-cover shadow-lg shadow-red-900/40" />
           <div>
             <span className="font-bold text-white text-sm block tracking-wide">MyDashboard</span>
             <span className="text-[10px] text-neutral-500">MyToolsGroup Platform</span>

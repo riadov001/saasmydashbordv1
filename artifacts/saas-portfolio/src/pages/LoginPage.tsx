@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
 import { useAuth } from "../contexts/AuthContext";
-import { Eye, EyeOff, LayoutDashboard, Lock, Mail, Shield } from "lucide-react";
+import { Eye, EyeOff, Lock, Mail, Shield } from "lucide-react";
+import logoImg from "/logo.jpg";
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -35,9 +36,11 @@ export default function LoginPage() {
       <div className="w-full max-w-md relative">
         {/* Logo */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-red-600 rounded-2xl mb-4 shadow-lg shadow-red-900/50">
-            <LayoutDashboard className="w-8 h-8 text-white" />
-          </div>
+          <img
+            src={logoImg}
+            alt="MyDashboard"
+            className="w-20 h-20 rounded-2xl object-cover mx-auto mb-4 shadow-xl shadow-red-900/40 ring-2 ring-red-700/30"
+          />
           <h1 className="text-3xl font-bold text-white mb-1 tracking-tight">MyDashboard</h1>
           <p className="text-neutral-500 text-sm">Supervision & Management Platform</p>
           <p className="text-neutral-700 text-xs mt-1">by MyToolsGroup</p>
