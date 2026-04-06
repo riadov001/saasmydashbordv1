@@ -2,7 +2,6 @@ import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useListTasks, useCreateTask, useUpdateTask, useDeleteTask, useGetGanttData, useListApps, useListUsers, getListTasksQueryKey, getGetGanttDataQueryKey } from "@workspace/api-client-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -10,7 +9,8 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Plus, Trash2, ListTodo } from "lucide-react";
+import { Plus, Trash2, ListTodo, Columns } from "lucide-react";
+import KanbanBoard, { type TaskStatus, type KanbanTask } from "../components/kanban/KanbanBoard";
 
 const STATUS_COLORS: Record<string, string> = {
   todo: "bg-gray-100 text-gray-600",
@@ -140,39 +140,72 @@ export default function Tasks() {
     );
   }
 
+  const kanbanTasks: KanbanTask[] = (tasks ?? []).map(t => ({
+    id: t.id,
+    title: t.title,
+    description: t.description ?? undefined,
+    status: (t.status as TaskStatus) ?? "todo",
+    priority: (t.priority as KanbanTask["priority"]) ?? "medium",
+    assignee: t.assigneeName ?? undefined,
+    dueDate: t.dueDate ?? undefined,
+    appName: t.appName ?? undefined,
+    appId: t.appId ?? undefined,
+  }));
+
   return (
-    <div className="p-6 space-y-6">
+    <div className="p-4 md:p-6 space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Tasks & Planning</h1>
-          <p className="text-muted-foreground text-sm mt-1">Manage tasks across all applications</p>
+          <h1 className="text-2xl font-bold tracking-tight">Tâches & Planification</h1>
+          <p className="text-muted-foreground text-sm mt-1">Gérez les tâches de toutes vos applications</p>
         </div>
         <Button onClick={() => setOpen(true)}>
-          <Plus className="h-4 w-4 mr-2" /> New Task
+          <Plus className="h-4 w-4 mr-2" /> Nouvelle tâche
         </Button>
       </div>
 
-      <div className="flex gap-3">
-        <Select value={filterStatus || "all"} onValueChange={(v) => setFilterStatus(v === "all" ? "" : v)}>
-          <SelectTrigger className="w-40">
-            <SelectValue placeholder="All statuses" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">All statuses</SelectItem>
-            <SelectItem value="todo">To Do</SelectItem>
-            <SelectItem value="in_progress">In Progress</SelectItem>
-            <SelectItem value="review">Review</SelectItem>
-            <SelectItem value="done">Done</SelectItem>
-            <SelectItem value="blocked">Blocked</SelectItem>
-          </SelectContent>
-        </Select>
-      </div>
+      <Tabs defaultValue="kanban">
+        <div className="flex items-center justify-between gap-4 flex-wrap">
+          <TabsList>
+            <TabsTrigger value="kanban" className="flex items-center gap-1.5">
+              <Columns className="w-3.5 h-3.5" /> Kanban
+            </TabsTrigger>
+            <TabsTrigger value="list" className="flex items-center gap-1.5">
+              <ListTodo className="w-3.5 h-3.5" /> Liste
+            </TabsTrigger>
+            <TabsTrigger value="gantt">Gantt</TabsTrigger>
+          </TabsList>
+          <Select value={filterStatus || "all"} onValueChange={(v) => setFilterStatus(v === "all" ? "" : v)}>
+            <SelectTrigger className="w-40 h-8 text-sm">
+              <SelectValue placeholder="Tous statuts" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">Tous statuts</SelectItem>
+              <SelectItem value="todo">À faire</SelectItem>
+              <SelectItem value="in_progress">En cours</SelectItem>
+              <SelectItem value="review">En révision</SelectItem>
+              <SelectItem value="done">Terminé</SelectItem>
+              <SelectItem value="blocked">Bloqué</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
 
-      <Tabs defaultValue="list">
-        <TabsList>
-          <TabsTrigger value="list">List</TabsTrigger>
-          <TabsTrigger value="gantt">Gantt Chart</TabsTrigger>
-        </TabsList>
+        <TabsContent value="kanban" className="mt-4">
+          {isLoading ? (
+            <div className="flex gap-4">
+              {[...Array(5)].map((_, i) => <Skeleton key={i} className="h-64 w-72 rounded-2xl" />)}
+            </div>
+          ) : (
+            <KanbanBoard
+              tasks={kanbanTasks}
+              onStatusChange={handleStatusChange}
+              onAddTask={(status) => {
+                setForm(f => ({ ...f, status }));
+                setOpen(true);
+              }}
+            />
+          )}
+        </TabsContent>
 
         <TabsContent value="list" className="mt-4">
           {isLoading ? (
